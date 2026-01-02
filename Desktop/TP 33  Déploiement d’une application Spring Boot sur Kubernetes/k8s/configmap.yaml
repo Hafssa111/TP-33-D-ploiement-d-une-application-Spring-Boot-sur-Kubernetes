@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-k8s-config
+  namespace: lab-k8s
+  labels:
+    app: demo-k8s
+data:
+  app.message: "Hello from ConfigMap in Kubernetes"
+  application-k8s.properties: |
+    # Configuration spécifique pour Kubernetes
+    server.port=8080
+    spring.application.name=demo-k8s
+    
+    # Configuration Actuator
+    management.endpoints.web.exposure.include=health,info,metrics
+    management.endpoint.health.show-details=always
+    management.health.probes.enabled=true
+    management.health.livenessstate.enabled=true
+    management.health.readinessstate.enabled=true
+    
+    # Configuration info
+    management.info.env.enabled=true
+    info.app.name=${spring.application.name}
+    info.app.version=@project.version@
+    info.app.description=@project.description@
+    info.environment=kubernetes
+    
+    # Logging
+    logging.level.com.example.demok8s=INFO
+    logging.level.org.springframework=WARN
+    logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
